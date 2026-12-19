@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NOTE88</string>
+    <string name="shortcut_new_note">Nouvelle note</string>
+    <string name="shortcut_new_task">Nouvelle tâche</string>
+            <string name="widget_tasks_title">Tâches</string>
+    <string name="widget_tasks_left">%1$d restantes</string>
+    <string name="widget_tasks_empty">Tout est fait. Touchez + pour ajouter une tâche.</string>
+            <string name="widget_note_empty">Aucune note. Touchez pour en écrire une.</string>
+    <string name="widget_note_untitled">Sans titre</string>
+    <string name="widget_list_label">NOTE88 · Tâches (Liste)</string>
+    <string name="widget_list_desc">Une liste claire inspirée de la vue liste de TDL88.</string>
+    <string name="widget_sticky_label">NOTE88 · Tâches (Papier collant)</string>
+    <string name="widget_sticky_desc">Un papier collant jaune avec vos tâches.</string>
+    <string name="widget_card_label">NOTE88 · Tâches (Carte)</string>
+    <string name="widget_card_desc">Une carte sombre aux boutons ronds.</string>
+    <string name="widget_note_label">NOTE88 · Note</string>
+    <string name="widget_note_desc">Gardez une note sous les yeux. Épinglez une note pour l\'afficher ici.</string>
+</resources>

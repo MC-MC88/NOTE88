@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="NOTE88 logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B2614"/><stop offset="1" stop-color="#1E1209"/></linearGradient>
+    <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6EBCB"/><stop offset="1" stop-color="#E2CB96"/></linearGradient>
+    <radialGradient id="wx" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#E05A48"/><stop offset=".45" stop-color="#B5251A"/><stop offset="1" stop-color="#6B0D06"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g class="page">
+    <path d="M136 108h172l68 68v228H136z" fill="url(#pg)"/>
+    <path d="M308 108v68h68z" fill="#C9A15A"/>
+    <g fill="none" stroke="#8A5A24" stroke-width="12" stroke-linecap="round">
+      <path d="M176 220h112"/>
+      <path d="M176 262h150"/>
+      <path d="M176 304h96"/>
+    </g>
+  </g>
+  <g class="seal">
+    <circle cx="352" cy="348" r="76" fill="url(#wx)"/>
+    <circle cx="352" cy="348" r="56" fill="none" stroke="#6B0D06" stroke-width="7"/>
+    <path d="M322 350l22 22 44-50" fill="none" stroke="#FFE9C2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

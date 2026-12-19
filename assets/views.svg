@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" width="720" height="450" role="img" aria-label="NOTE88 task views">
+  <style>.cap{font-family:'Cairo','Segoe UI',Roboto,Arial,sans-serif;font-size:15px;font-weight:700;fill:#3A2916}.ht{font-family:Georgia,serif;font-size:15px;font-weight:700;letter-spacing:1px}</style>
+  <g transform="translate(20 20)">
+    <rect width="210" height="400" rx="30" fill="#111" />
+    <rect x="8" y="8" width="194" height="384" rx="24" fill="#EAE6E0"/>
+    <rect x="24" y="52" width="162" height="270" rx="4" fill="#fff"/>
+    <text x="105" y="84" text-anchor="middle" class="ht" fill="#1A1A1A">TO-DO LIST</text>
+    <g fill="#2C2C2C"><rect x="40" y="108" width="14" height="14" rx="3"/><rect x="40" y="144" width="14" height="14" rx="3" fill="none" stroke="#B0B0B0" stroke-width="1.5"/><rect x="40" y="180" width="14" height="14" rx="3" fill="none" stroke="#B0B0B0" stroke-width="1.5"/></g>
+    <g fill="#D1D1D1"><rect x="66" y="112" width="90" height="6" rx="3"/></g><g fill="#555"><rect x="66" y="148" width="100" height="6" rx="3"/><rect x="66" y="184" width="70" height="6" rx="3"/></g>
+    <rect x="40" y="250" width="130" height="3" rx="1.5" fill="#E8E8E8"/><rect x="40" y="250" width="44" height="3" rx="1.5" fill="#2C2C2C"/>
+    <text x="105" y="424" text-anchor="middle" class="cap">List</text>
+  </g>
+  <g transform="translate(255 20)">
+    <rect width="210" height="400" rx="30" fill="#111" />
+    <rect x="8" y="8" width="194" height="384" rx="24" fill="#26241F"/>
+    <rect x="24" y="60" width="162" height="250" fill="#FDF3A9" transform="rotate(-2 105 185)"/>
+    <rect x="70" y="52" width="70" height="16" fill="#fff" fill-opacity=".7" transform="rotate(-3 105 60)"/>
+    <text x="105" y="100" text-anchor="middle" class="ht" fill="#3D3722" transform="rotate(-2 105 100)">Today</text>
+    <g fill="#3D3722" fill-opacity=".7" transform="rotate(-2 105 185)"><rect x="42" y="124" width="110" height="6" rx="3"/><rect x="42" y="158" width="90" height="6" rx="3"/><rect x="42" y="192" width="120" height="6" rx="3"/><rect x="42" y="226" width="70" height="6" rx="3"/></g>
+    <text x="105" y="424" text-anchor="middle" class="cap">Sticky note</text>
+  </g>
+  <g transform="translate(490 20)">
+    <rect width="210" height="400" rx="30" fill="#111" />
+    <rect x="8" y="8" width="194" height="384" rx="24" fill="#0B0D12"/>
+    <rect x="22" y="64" width="166" height="230" rx="20" fill="#181B24"/>
+    <text x="40" y="96" class="ht" fill="#fff" style="font-size:14px">Tasks</text>
+    <g><circle cx="48" cy="136" r="9" fill="#6366F1"/><circle cx="48" cy="174" r="9" fill="none" stroke="#8890A8" stroke-width="2"/><circle cx="48" cy="212" r="9" fill="none" stroke="#8890A8" stroke-width="2"/></g>
+    <g fill="#E8EAF0"><rect x="68" y="132" width="90" height="7" rx="3.5" fill="#6B7280"/><rect x="68" y="170" width="86" height="7" rx="3.5"/><rect x="68" y="208" width="66" height="7" rx="3.5"/></g>
+    <text x="105" y="424" text-anchor="middle" class="cap">Widget</text>
+  </g>
+</svg>

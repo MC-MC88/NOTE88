@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" role="img" aria-label="NOTE88 themes">
+  <style>.n{font-family:'Cairo','Segoe UI',Roboto,Arial,sans-serif;font-size:15px;font-weight:700}.l{font-family:Georgia,serif;font-size:13px}</style>
+  <defs>
+    <linearGradient id="t0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e8c9"/><stop offset="1" stop-color="#d5bb87"/></linearGradient>
+    <linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2a072"/><stop offset="1" stop-color="#7c5c34"/></linearGradient>
+    <linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0c69c"/><stop offset="1" stop-color="#b58f5c"/></linearGradient>
+    <linearGradient id="t3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2540"/><stop offset="1" stop-color="#0a0f1e"/></linearGradient>
+    <linearGradient id="t4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1a1a"/><stop offset="1" stop-color="#000000"/></linearGradient>
+    <linearGradient id="t5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c3a2a"/><stop offset="1" stop-color="#0a1610"/></linearGradient>
+    <linearGradient id="t6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf7fc"/><stop offset="1" stop-color="#9fd0e4"/></linearGradient>
+    <linearGradient id="t7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdeff3"/><stop offset="1" stop-color="#eeb0c4"/></linearGradient>
+  </defs>
+  <g transform="translate(10 10)">
+    <rect width="195" height="145" rx="20" fill="url(#t0)" stroke="#000" stroke-opacity=".15"/>
+    <text class="n" x="18" y="34" fill="#3a2916">Parchment</text>
+    <rect x="18" y="52" width="120" height="8" rx="4" fill="#3a2916" fill-opacity=".75"/>
+    <rect x="18" y="72" width="150" height="6" rx="3" fill="#3a2916" fill-opacity=".4"/>
+    <rect x="18" y="88" width="130" height="6" rx="3" fill="#3a2916" fill-opacity=".4"/>
+    <rect x="18" y="104" width="90" height="6" rx="3" fill="#3a2916" fill-opacity=".4"/>
+    <circle cx="165" cy="118" r="14" fill="#3a2916" fill-opacity=".85"/>
+  </g>
+  <g transform="translate(225 10)">
+    <rect width="195" height="145" rx="20" fill="url(#t1)" stroke="#000" stroke-opacity=".15"/>
+    <text class="n" x="18" y="34" fill="#2a1a0a">Vintage</text>
+    <rect x="18" y="52" width="120" height="8" rx="4" fill="#2a1a0a" fill-opacity=".75"/>
+    <rect x="18" y="72" width="150" height="6" rx="3" fill="#2a1a0a" fill-opacity=".4"/>
+    <rect x="18" y="88" width="130" height="6" rx="3" fill="#2a1a0a" fill-opacity=".4"/>
+    <rect x="18" y="104" width="90" height="6" rx="3" fill="#2a1a0a" fill-opacity=".4"/>
+    <circle cx="165" cy="118" r="14" fill="#2a1a0a" fill-opacity=".85"/>
+  </g>
+  <g transform="translate(440 10)">
+    <rect width="195" height="145" rx="20" fill="url(#t2)" stroke="#000" stroke-opacity=".15"/>
+    <text class="n" x="18" y="34" fill="#33220f">Scroll</text>
+    <rect x="18" y="52" width="120" height="8" rx="4" fill="#33220f" fill-opacity=".75"/>
+    <rect x="18" y="72" width="150" height="6" rx="3" fill="#33220f" fill-opacity=".4"/>
+    <rect x="18" y="88" width="130" height="6" rx="3" fill="#33220f" fill-opacity=".4"/>
+    <rect x="18" y="104" width="90" height="6" rx="3" fill="#33220f" fill-opacity=".4"/>
+    <circle cx="165" cy="118" r="14" fill="#33220f" fill-opacity=".85"/>
+  </g>
+  <g transform="translate(655 10)">
+    <rect width="195" height="145" rx="20" fill="url(#t3)" stroke="#000" stroke-opacity=".15"/>
+    <text class="n" x="18" y="34" fill="#e6e9f2">Midnight</text>
+    <rect x="18" y="52" width="120" height="8" rx="4" fill="#e6e9f2" fill-opacity=".75"/>
+    <rect x="18" y="72" width="150" height="6" rx="3" fill="#e6e9f2" fill-opacity=".4"/>
+    <rect x="18" y="88" width="130" height="6" rx="3" fill="#e6e9f2" fill-opacity=".4"/>
+    <rect x="18" y="104" width="90" height="6" rx="3" fill="#e6e9f2" fill-opacity=".4"/>
+    <circle cx="165" cy="118" r="14" fill="#e6e9f2" fill-opacity=".85"/>
+  </g>
+  <g transform="translate(10 170)">
+    <rect width="195" height="145" rx="20" fill="url(#t4)" stroke="#000" stroke-opacity=".15"/>
+    <text class="n" x="18" y="34" fill="#ededed">Amoled</text>
+    <rect x="18" y="52" width="120" height="8" rx="4" fill="#ededed" fill-opacity=".75"/>
+    <rect x="18" y="72" width="150" height="6" rx="3" fill="#ededed" fill-opacity=".4"/>
+    <rect x="18" y="88" width="130" height="6" rx="3" fill="#ededed" fill-opacity=".4"/>
+    <rect x="18" y="104" width="90" height="6" rx="3" fill="#ededed" fill-opacity=".4"/>
+    <circle cx="165" cy="118" r="14" fill="#ededed" fill-opacity=".85"/>
+  </g>
+  <g transform="translate(225 170)">
+    <rect width="195" height="145" rx="20" fill="url(#t5)" stroke="#000" stroke-opacity=".15"/>
+    <text class="n" x="18" y="34" fill="#e4efe6">Forest</text>
+    <rect x="18" y="52" width="120" height="8" rx="4" fill="#e4efe6" fill-opacity=".75"/>
+    <rect x="18" y="72" width="150" height="6" rx="3" fill="#e4efe6" fill-opacity=".4"/>
+    <rect x="18" y="88" width="130" height="6" rx="3" fill="#e4efe6" fill-opacity=".4"/>
+    <rect x="18" y="104" width="90" height="6" rx="3" fill="#e4efe6" fill-opacity=".4"/>
+    <circle cx="165" cy="118" r="14" fill="#e4efe6" fill-opacity=".85"/>
+  </g>
+  <g transform="translate(440 170)">
+    <rect width="195" height="145" rx="20" fill="url(#t6)" stroke="#000" stroke-opacity=".15"/>
+    <text class="n" x="18" y="34" fill="#12303d">Ocean</text>
+    <rect x="18" y="52" width="120" height="8" rx="4" fill="#12303d" fill-opacity=".75"/>
+    <rect x="18" y="72" width="150" height="6" rx="3" fill="#12303d" fill-opacity=".4"/>
+    <rect x="18" y="88" width="130" height="6" rx="3" fill="#12303d" fill-opacity=".4"/>
+    <rect x="18" y="104" width="90" height="6" rx="3" fill="#12303d" fill-opacity=".4"/>
+    <circle cx="165" cy="118" r="14" fill="#12303d" fill-opacity=".85"/>
+  </g>
+  <g transform="translate(655 170)">
+    <rect width="195" height="145" rx="20" fill="url(#t7)" stroke="#000" stroke-opacity=".15"/>
+    <text class="n" x="18" y="34" fill="#3d1f28">Rose</text>
+    <rect x="18" y="52" width="120" height="8" rx="4" fill="#3d1f28" fill-opacity=".75"/>
+    <rect x="18" y="72" width="150" height="6" rx="3" fill="#3d1f28" fill-opacity=".4"/>
+    <rect x="18" y="88" width="130" height="6" rx="3" fill="#3d1f28" fill-opacity=".4"/>
+    <rect x="18" y="104" width="90" height="6" rx="3" fill="#3d1f28" fill-opacity=".4"/>
+    <circle cx="165" cy="118" r="14" fill="#3d1f28" fill-opacity=".85"/>
+  </g>
+</svg>

@@ -1,0 +1,308 @@
+name: NOTE88
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - NOTE88-update.zip
+      - NOTE88.zip
+  workflow_dispatch:
+    inputs:
+      task:
+        description: What to do
+        type: choice
+        options:
+          - unpack
+          - build
+          - release
+          - pages
+          - cleanup
+        default: unpack
+      bump:
+        description: Version bump (release only)
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
+
+permissions:
+  contents: write
+  actions: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: note88
+  cancel-in-progress: false
+
+jobs:
+  unpack:
+    if: ${{ github.event_name == 'push' || inputs.task == 'unpack' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack archive into the repository
+        run: |
+          ZIP=""
+          for CANDIDATE in NOTE88.zip NOTE88-update.zip; do
+            if [ -f "$CANDIDATE" ]; then ZIP="$CANDIDATE"; break; fi
+          done
+          if [ -z "$ZIP" ]; then
+            echo "::error::No NOTE88.zip or NOTE88-update.zip found in the repository root."
+            exit 1
+          fi
+          rm -rf .unpack_tmp
+          mkdir .unpack_tmp
+          unzip -q -o "$ZIP" -d .unpack_tmp
+          SRC=.unpack_tmp
+          COUNT=$(find .unpack_tmp -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$COUNT" -eq 1 ] && [ -d "$(find .unpack_tmp -mindepth 1 -maxdepth 1)" ]; then
+            SRC=$(find .unpack_tmp -mindepth 1 -maxdepth 1)
+          fi
+          rm -rf "$SRC/.github/workflows"
+          if [ -f "$SRC/.delete" ]; then
+            while IFS= read -r ENTRY || [ -n "$ENTRY" ]; do
+              ENTRY=$(echo "$ENTRY" | tr -d '\r')
+              case "$ENTRY" in
+                ""|/*|*..*) continue ;;
+              esac
+              rm -rf -- "./$ENTRY"
+            done < "$SRC/.delete"
+            rm -f "$SRC/.delete"
+          fi
+          cp -a "$SRC"/. .
+          rm -rf .unpack_tmp "$ZIP"
+          chmod +x gradlew || true
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "Unpack NOTE88"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi
+
+      - name: Start the build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run note88.yml --ref "${GITHUB_REF_NAME}" -f task=build
+
+  build:
+    if: ${{ inputs.task == 'build' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Fetch fonts
+        run: python3 scripts/fetch_fonts.py
+
+      - name: Verify sources
+        run: python3 scripts/verify.py
+
+      - name: Build web app
+        run: python3 scripts/build_pwa.py
+
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NOTE88-debug
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+
+  release:
+    if: ${{ inputs.task == 'release' }}
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Compute version
+        id: version
+        run: |
+          LAST=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
+          VERSION=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -n 1)
+          if [ -n "$LAST" ]; then
+            BASE=${LAST#v}
+            MAJOR=$(echo "$BASE" | cut -d. -f1)
+            MINOR=$(echo "$BASE" | cut -d. -f2)
+            PATCH=$(echo "$BASE" | cut -d. -f3)
+            case "${{ inputs.bump }}" in
+              major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
+              minor) MINOR=$((MINOR + 1)); PATCH=0 ;;
+              *) PATCH=$((PATCH + 1)) ;;
+            esac
+            VERSION="$MAJOR.$MINOR.$PATCH"
+          fi
+          MAJOR=$(echo "$VERSION" | cut -d. -f1)
+          MINOR=$(echo "$VERSION" | cut -d. -f2)
+          PATCH=$(echo "$VERSION" | cut -d. -f3)
+          CODE=$((MAJOR * 10000 + MINOR * 100 + PATCH))
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "last=$LAST" >> "$GITHUB_OUTPUT"
+
+      - name: Set version in Gradle
+        run: |
+          sed -i "s/versionName = \".*\"/versionName = \"${{ steps.version.outputs.version }}\"/" app/build.gradle.kts
+          sed -i "s/versionCode = [0-9]*/versionCode = ${{ steps.version.outputs.code }}/" app/build.gradle.kts
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Fetch fonts
+        run: python3 scripts/fetch_fonts.py
+
+      - name: Prepare signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          TARGET="$RUNNER_TEMP/NOTE88.p12"
+          ALIAS="${KEY_ALIAS:-note88}"
+          if [ -z "$KEY_PASSWORD" ]; then
+            echo "::warning::KEY_PASSWORD is not set, the APK will be signed with the debug key."
+            exit 0
+          fi
+          if [ -f signing/NOTE88.p12.enc ]; then
+            if ! openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -in signing/NOTE88.p12.enc -out "$TARGET" -pass env:KEY_PASSWORD; then
+              echo "::error::KEY_PASSWORD is wrong. Copy it again from KEYSTORE_PASSWORD.txt without extra spaces."
+              exit 1
+            fi
+          elif [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$TARGET"
+          else
+            echo "::warning::No keystore found, the APK will be signed with the debug key."
+            exit 0
+          fi
+          KEY_PASSWORD_TRIMMED=$(printf '%s' "$KEY_PASSWORD" | tr -d '[:space:]')
+          if ! keytool -list -keystore "$TARGET" -storetype PKCS12 -storepass "$KEY_PASSWORD_TRIMMED" -alias "$ALIAS" > "$RUNNER_TEMP/keycheck.txt" 2>&1; then
+            cat "$RUNNER_TEMP/keycheck.txt"
+            echo "::error::The keystore could not be opened with this password and alias."
+            exit 1
+          fi
+          echo "Keystore check passed for alias $ALIAS"
+          echo "KEYSTORE_FILE=$TARGET" >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        env:
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          gradle :app:assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk NOTE88.apk
+
+      - name: Write release notes
+        run: |
+          if [ -f RELEASE_NOTES.md ]; then
+            cp RELEASE_NOTES.md .notes.md
+          else
+            LAST="${{ steps.version.outputs.last }}"
+            if [ -n "$LAST" ]; then
+              git log "$LAST"..HEAD --pretty='- %s' > .notes.md
+            else
+              git log --pretty='- %s' > .notes.md
+            fi
+          fi
+          if [ ! -s .notes.md ]; then
+            echo "Maintenance release." > .notes.md
+          fi
+
+      - name: Commit version and tag
+        run: |
+          git rm -f --ignore-unmatch RELEASE_NOTES.md
+          git add app/build.gradle.kts
+          git commit -m "Release ${{ steps.version.outputs.tag }}" || true
+          git tag "${{ steps.version.outputs.tag }}"
+          git push origin HEAD:"${GITHUB_REF_NAME}"
+          git push origin "${{ steps.version.outputs.tag }}"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" NOTE88.apk \
+            --title "NOTE88 ${{ steps.version.outputs.tag }}" \
+            --notes-file .notes.md
+
+  pages:
+    needs: release
+    if: ${{ always() && (inputs.task == 'pages' || (inputs.task == 'release' && needs.release.result == 'success')) }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.tag || github.ref }}
+
+      - name: Fetch fonts
+        run: python3 scripts/fetch_fonts.py
+
+      - name: Assemble site and web app
+        run: |
+          python3 scripts/build_pwa.py
+          mkdir -p site/assets
+          cp -r assets/. site/assets/
+          cp -r branding/. site/assets/
+          touch site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  cleanup:
+    if: ${{ inputs.task == 'cleanup' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Delete old workflow runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/actions/runs?per_page=100" \
+            --jq '.workflow_runs[] | select(.id != ${{ github.run_id }}) | .id' \
+            | tail -n +4 \
+            | while read -r ID; do
+                gh api -X DELETE "repos/${{ github.repository }}/actions/runs/$ID" >/dev/null || true
+              done

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NOTE88</string>
+    <string name="shortcut_new_note">New note</string>
+    <string name="shortcut_new_task">New task</string>
+            <string name="widget_tasks_title">Tasks</string>
+    <string name="widget_tasks_left">%1$d left</string>
+    <string name="widget_tasks_empty">All clear. Tap + to add a task.</string>
+            <string name="widget_note_empty">No notes yet. Tap to write one.</string>
+    <string name="widget_note_untitled">Untitled</string>
+    <string name="widget_list_label">NOTE88 · Tasks (List)</string>
+    <string name="widget_list_desc">A clean checklist inspired by the TDL88 list view.</string>
+    <string name="widget_sticky_label">NOTE88 · Tasks (Sticky)</string>
+    <string name="widget_sticky_desc">A yellow sticky note with your tasks.</string>
+    <string name="widget_card_label">NOTE88 · Tasks (Card)</string>
+    <string name="widget_card_desc">A dark glass card with round check buttons.</string>
+    <string name="widget_note_label">NOTE88 · Note</string>
+    <string name="widget_note_desc">Keep a note in sight. Pin any note to show it here.</string>
+</resources>

@@ -1,0 +1,34 @@
+name: Clear Commit History
+
+on:
+  workflow_dispatch:
+    inputs:
+      delete_tags:
+        description: Delete all tags
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  clear-history:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Rewrite history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan clean_history
+          git add -A
+          git commit -m "Initial commit"
+          git push --force origin clean_history:"${GITHUB_REF_NAME}"
+
+      - name: Delete tags
+        if: ${{ inputs.delete_tags }}
+        run: |
+          git ls-remote --tags origin | awk '{print $2}' | grep -v '\^{}$' | sed 's/^/:/' | xargs -r git push origin

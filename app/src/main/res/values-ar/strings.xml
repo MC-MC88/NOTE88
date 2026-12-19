@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NOTE88</string>
+    <string name="shortcut_new_note">ملاحظة جديدة</string>
+    <string name="shortcut_new_task">مهمة جديدة</string>
+            <string name="widget_tasks_title">المهام</string>
+    <string name="widget_tasks_left">المتبقي: %1$d</string>
+    <string name="widget_tasks_empty">لا شيء متبقٍّ. اضغط + لإضافة مهمة.</string>
+            <string name="widget_note_empty">لا توجد ملاحظات. اضغط لكتابة واحدة.</string>
+    <string name="widget_note_untitled">بدون عنوان</string>
+    <string name="widget_list_label">NOTE88 · المهام (قائمة)</string>
+    <string name="widget_list_desc">قائمة نظيفة مستوحاة من عرض القائمة في TDL88.</string>
+    <string name="widget_sticky_label">NOTE88 · المهام (ورقة لاصقة)</string>
+    <string name="widget_sticky_desc">ورقة لاصقة صفراء بمهامك.</string>
+    <string name="widget_card_label">NOTE88 · المهام (بطاقة)</string>
+    <string name="widget_card_desc">بطاقة داكنة بأزرار دائرية.</string>
+    <string name="widget_note_label">NOTE88 · ملاحظة</string>
+    <string name="widget_note_desc">أبقِ ملاحظتك أمام عينيك. ثبّت أي ملاحظة لتظهر هنا.</string>
+</resources>

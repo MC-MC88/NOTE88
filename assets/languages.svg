@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" height="200" role="img" aria-label="NOTE88 languages">
+  <style>.n{font-family:'Cairo','Segoe UI',Roboto,Arial,sans-serif;font-size:26px;font-weight:700;fill:#3A2916}.s{font-family:'Cairo','Segoe UI',Roboto,Arial,sans-serif;font-size:14px;fill:#6E5228}</style>
+  <g>
+    <rect x="10" y="20" width="230" height="150" rx="22" fill="#F7EDD0" stroke="#8A5A24" stroke-opacity=".3"/>
+    <text class="n" x="125" y="86" text-anchor="middle">العربية</text><text class="s" x="125" y="120" text-anchor="middle">RTL layout</text>
+    <rect x="265" y="20" width="230" height="150" rx="22" fill="#F7EDD0" stroke="#8A5A24" stroke-opacity=".3"/>
+    <text class="n" x="380" y="86" text-anchor="middle">Français</text><text class="s" x="380" y="120" text-anchor="middle">Interface complète</text>
+    <rect x="520" y="20" width="230" height="150" rx="22" fill="#F7EDD0" stroke="#8A5A24" stroke-opacity=".3"/>
+    <text class="n" x="635" y="86" text-anchor="middle">English</text><text class="s" x="635" y="120" text-anchor="middle">Default fallback</text>
+  </g>
+</svg>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="parchment">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#e9d7ac">
+<title>NOTE88</title>
+<meta name="author" content="MC88">
+<meta name="copyright" content="© 2026 MC88. All rights reserved.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="tab-notes mode-list">
+
+<header class="topbar">
+  <div class="brand">NOTE88</div>
+  <button class="hamburger" id="hamburger" type="button" data-i18n-title="menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main class="view notes-view" id="notesView">
+  <div class="editor">
+    <input id="title" class="note-title" type="text" dir="auto" spellcheck="false" autocomplete="off" data-i18n-ph="note_title_ph">
+    <textarea id="body" class="note-body" dir="auto" spellcheck="false" data-i18n-ph="note_body_ph"></textarea>
+    <div class="note-tools">
+      <span class="word-count" id="wordCount"></span>
+      <div class="tool-btns">
+        <button class="tool" id="toolPin" type="button" data-i18n-title="tool_pin" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>
+        </button>
+        <button class="tool" id="toolTasks" type="button" data-i18n-title="tool_tasks">
+          <svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
+        </button>
+        <button class="tool" id="toolShare" type="button" data-i18n-title="tool_share">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
+        </button>
+        <button class="tool primary" id="toolPdf" type="button" data-i18n-title="tool_pdf">
+          <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="seal-wrap" aria-hidden="true">
+    <svg class="seal" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="wax" cx="36%" cy="30%" r="78%">
+          <stop offset="0%" stop-color="#e05a48"/>
+          <stop offset="35%" stop-color="#b5251a"/>
+          <stop offset="75%" stop-color="#7d1008"/>
+          <stop offset="100%" stop-color="#4d0603"/>
+        </radialGradient>
+        <radialGradient id="waxHighlight" cx="34%" cy="26%" r="60%">
+          <stop offset="0%" stop-color="#ffbea0" stop-opacity=".75"/>
+          <stop offset="55%" stop-color="#ffbea0" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="waxInner" cx="40%" cy="35%" r="75%">
+          <stop offset="0%" stop-color="#a01c11"/>
+          <stop offset="100%" stop-color="#5e0a05"/>
+        </radialGradient>
+        <filter id="waxEdge" x="-25%" y="-25%" width="150%" height="150%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.048" numOctaves="4" seed="9" result="t"/>
+          <feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+      <circle cx="70" cy="70" r="54" fill="url(#wax)" filter="url(#waxEdge)"/>
+      <circle cx="70" cy="70" r="39" fill="url(#waxInner)"/>
+      <circle cx="70" cy="70" r="39" fill="none" stroke="#3d0603" stroke-width="2.5" opacity=".85"/>
+      <circle cx="70" cy="70" r="37" fill="none" stroke="#e08a72" stroke-width="1" opacity=".35"/>
+      <text x="70" y="79" text-anchor="middle" font-family="'UnifrakturCook','UnifrakturMaguntia',serif" font-size="27" font-weight="700" letter-spacing="1.5" fill="#3d0603" opacity=".95">MC88</text>
+      <text x="70" y="78" text-anchor="middle" font-family="'UnifrakturCook','UnifrakturMaguntia',serif" font-size="27" font-weight="700" letter-spacing="1.5" fill="#e89a86" opacity=".28">MC88</text>
+      <ellipse cx="52" cy="46" rx="28" ry="19" fill="url(#waxHighlight)"/>
+    </svg>
+  </div>
+</main>
+
+<main class="view tasks-view" id="tasksView" hidden>
+  <section class="app mode-list" id="app">
+    <div class="mode-switch" id="modeSwitch" role="group">
+      <button type="button" data-mode="list" class="active" data-i18n-title="view_list">
+        <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+      </button>
+      <button type="button" data-mode="sticky" data-i18n-title="view_sticky">
+        <svg viewBox="0 0 24 24"><path d="M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v9l-5 5H5a1 1 0 0 1-1-1V5Z"/><path d="M15 19v-5h5"/></svg>
+      </button>
+      <button type="button" data-mode="widget" data-i18n-title="view_widget">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M3 10h18"/></svg>
+      </button>
+    </div>
+
+    <header class="head">
+      <h1 data-i18n="tasks_title"></h1>
+    </header>
+
+    <form class="add-row" id="addForm" autocomplete="off">
+      <div class="fake-box" aria-hidden="true"></div>
+      <input id="input" type="text" maxlength="200" data-i18n-ph="tasks_add_ph" dir="auto">
+      <button class="add-btn" type="submit" data-i18n="add"></button>
+    </form>
+
+    <ul class="list" id="list"></ul>
+
+    <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+
+    <nav class="filters" id="filters">
+      <button class="filter active" type="button" data-filter="all" data-i18n="filter_all"></button>
+      <button class="filter" type="button" data-filter="active" data-i18n="filter_active"></button>
+      <button class="filter" type="button" data-filter="completed" data-i18n="filter_done"></button>
+    </nav>
+
+    <footer class="foot">
+      <span id="left"></span>
+      <button class="clear" id="clear" type="button" data-i18n="clear_done"></button>
+    </footer>
+
+    <div class="copy">
+      © <span id="year"></span> <a href="mailto:mc88.dev@gmail.com">mc88.dev@gmail.com</a> · MC88
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button type="button" data-tab="notes" class="active">
+    <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    <span data-i18n="nav_notes"></span>
+  </button>
+  <button type="button" data-tab="tasks">
+    <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h9"/></svg>
+    <span data-i18n="nav_tasks"></span>
+    <em class="badge" id="taskBadge" hidden></em>
+  </button>
+</nav>
+
+<div class="vkbd" id="vkbd" aria-hidden="true">
+  <div class="vkbd-inner" id="vkbdInner"></div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer">
+  <h2 class="drawer-title">NOTE88</h2>
+  <p class="drawer-sub" data-i18n="drawer_sub"></p>
+
+  <div class="d-section" data-i18n="sec_language"></div>
+  <div class="d-row"><select id="langSelect"></select></div>
+
+  <div class="d-section" data-i18n="sec_typeface"></div>
+  <div class="d-row"><select id="fontSelect"></select></div>
+
+  <div class="d-section" data-i18n="sec_size"></div>
+  <div class="d-row">
+    <input id="sizeRange" type="range" min="18" max="60" step="1">
+    <span class="size-val" id="sizeVal">28px</span>
+  </div>
+
+  <div class="d-section" data-i18n="sec_theme"></div>
+  <div class="themes" id="themes"></div>
+
+  <div class="d-section" data-i18n="sec_keyboard"></div>
+  <button class="switch-row" id="vkbdToggle" type="button" aria-pressed="false">
+    <span class="switch-icon" id="vkbdToggleIcon">⌨</span>
+    <span class="switch-text">
+      <span class="switch-title" data-i18n="kb_title"></span>
+      <span class="switch-sub" id="vkbdToggleSub"></span>
+    </span>
+  </button>
+
+  <div class="divider"></div>
+
+  <div class="d-section" data-i18n="sec_notes"></div>
+  <div class="btn-row">
+    <button class="btn primary" id="newNote" type="button">＋ <span data-i18n="btn_new"></span></button>
+    <button class="btn danger" id="delNote" type="button" data-i18n="btn_delete"></button>
+  </div>
+  <input id="noteSearch" class="search" type="search" dir="auto" data-i18n-ph="search_ph" autocomplete="off">
+  <div class="notes-list" id="notesList"></div>
+
+  <div class="divider"></div>
+
+  <div class="d-section" data-i18n="sec_pdf"></div>
+  <button class="switch-row" id="pdfPlainToggle" type="button" aria-pressed="false">
+    <span class="switch-icon" id="pdfPlainIcon">▢</span>
+    <span class="switch-text">
+      <span class="switch-title" data-i18n="pdf_plain"></span>
+      <span class="switch-sub" data-i18n="pdf_plain_sub"></span>
+    </span>
+  </button>
+
+  <div id="widgetsSection">
+    <div class="d-section" data-i18n="sec_widgets"></div>
+    <div class="widget-grid">
+      <button class="btn" id="addWidgetList" type="button" data-i18n="widget_list"></button>
+      <button class="btn" id="addWidgetSticky" type="button" data-i18n="widget_sticky"></button>
+      <button class="btn" id="addWidgetCard" type="button" data-i18n="widget_card"></button>
+      <button class="btn" id="addWidgetNote" type="button" data-i18n="widget_note"></button>
+    </div>
+    <p class="hint" id="widgetHint" data-i18n="widget_manual"></p>
+  </div>
+
+  <div id="pwaSection" class="pwa-only">
+    <div class="d-section" data-i18n="sec_web"></div>
+    <button class="btn" id="installBtn" type="button" hidden data-i18n="pwa_install"></button>
+    <p class="hint" id="iosHint" hidden data-i18n="pwa_ios_hint"></p>
+    <div class="btn-row">
+      <button class="btn" id="backupExport" type="button" data-i18n="backup_export"></button>
+      <button class="btn" id="backupImport" type="button" data-i18n="backup_import"></button>
+    </div>
+    <input type="file" id="backupInput" accept=".json,application/json" hidden>
+  </div>
+
+  <div id="androidSection" class="pwa-only">
+    <div class="d-section" data-i18n="sec_android"></div>
+    <p class="hint" data-i18n="android_p"></p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://github.com/MC-MC88/NOTE88/releases/latest" data-i18n="android_download"></a>
+      <a class="btn" href="../" data-i18n="android_about"></a>
+    </div>
+  </div>
+
+  <div class="d-section" data-i18n="sec_data"></div>
+  <div class="btn-row">
+    <button class="btn" id="importBtn" type="button" data-i18n="import_txt"></button>
+    <button class="btn" id="exportTasksBtn" type="button" data-i18n="export_tasks_pdf"></button>
+  </div>
+  <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+
+  <div class="credit">
+    <a href="mailto:mc88.dev@gmail.com">mc88.dev@gmail.com</a>
+    <span class="mc" data-i18n="about_line"></span>
+    <span class="copy-line" data-i18n="copyright"></span>
+    <span class="ver" id="verLine"></span>
+  </div>
+</aside>
+
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet" role="dialog">
+    <div class="sheet-title" id="sheetTitle"></div>
+    <div class="sheet-actions" id="sheetActions"></div>
+    <button class="btn sheet-cancel" id="sheetCancel" type="button" data-i18n="cancel"></button>
+  </div>
+</div>
+
+<div class="modal-wrap" id="modal" hidden>
+  <div class="modal" role="alertdialog">
+    <p id="modalText"></p>
+    <div class="btn-row">
+      <button class="btn" id="modalCancel" type="button" data-i18n="cancel"></button>
+      <button class="btn primary danger-fill" id="modalOk" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<div class="android-banner" id="androidBanner" hidden>
+  <span data-i18n="banner_text"></span>
+  <a class="banner-get" href="https://github.com/MC-MC88/NOTE88/releases/latest" data-i18n="android_download"></a>
+  <button class="banner-x" id="bannerClose" type="button" aria-label="Close">×</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

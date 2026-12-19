@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NOTE88 — notes and tasks, one calm app</title>
+<meta name="description" content="Offline notes and to-do app for Android and the web. Eight themes, widgets, PDF export, Arabic, French and English.">
+<meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+@property --bg{syntax:"<color>";inherits:true;initial-value:#e9d8b4}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#2b1b0e}
+@property --ac{syntax:"<color>";inherits:true;initial-value:#8e1f16}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{--bg:#e9d8b4;--ink:#2b1b0e;--ac:#8e1f16;background:var(--bg);color:var(--ink);font:1.15rem/1.6 "IM Fell English",Cairo,serif;transition:--bg .6s,--ink .6s,--ac .6s;overflow-x:clip}
+[lang=ar] body{font-family:Cairo,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+h1,h2,.g{font-family:UnifrakturMaguntia,Cairo,serif;font-weight:400;line-height:1.05}
+h2{font-size:clamp(2.6rem,9vw,6rem);margin-bottom:1.5rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:calc(1rem + env(safe-area-inset-top)) 5vw 1rem}
+nav .g{font-size:1.8rem}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+nav button{padding:.3rem .6rem}
+[aria-pressed=true]{border-bottom:3px solid var(--ac)}
+section{padding:6rem 6vw}
+.hero{min-height:92svh;display:grid;gap:3rem;align-items:center;justify-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));padding-top:2rem;text-align:center}
+h1{font-size:clamp(4.2rem,19vw,10rem);direction:ltr}
+h1 span{display:inline-block;animation:ink 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.11s)}
+@keyframes ink{from{opacity:0;filter:blur(18px);transform:translateY(.4em) rotate(12deg) scale(1.4)}}
+.cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.cta a{padding:.9rem 1.6rem;border:2px solid var(--ink);border-radius:99px;text-decoration:none;transition:transform .25s}
+.cta a:first-child{background:var(--ink);color:var(--bg)}
+.cta a:hover{transform:translateY(-4px) rotate(-2deg)}
+.phone{width:min(300px,80vw);aspect-ratio:9/18;border:10px solid #120c08;border-radius:44px;background:var(--bg);box-shadow:0 50px 80px -30px #0009;padding:2rem 1.2rem;text-align:start;transform:perspective(900px) rotateY(var(--ry,-14deg)) rotateX(var(--rx,6deg));transition:transform .2s;display:flex;flex-direction:column;gap:.4rem}
+.phone .g{font-size:2rem;color:var(--ac);margin-bottom:1rem}
+.phone label{display:flex;gap:.7rem;padding:.8rem 0;border-bottom:1px dashed;cursor:pointer}
+.phone input{accent-color:var(--ac);width:1.2rem}
+input:checked+span{text-decoration:line-through;opacity:.5}
+progress{width:100%;accent-color:var(--ac);margin-top:auto}
+.band{background:var(--ink);color:var(--bg);padding:1rem 0;overflow:hidden;white-space:nowrap;transform:rotate(-2deg) scale(1.03);direction:ltr}
+.band div{display:inline-block;animation:run 24s linear infinite;font-size:1.8rem}
+@keyframes run{to{transform:translateX(-50%)}}
+.themes{height:300vh;padding-block:0}
+.stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+#name{font-size:clamp(4rem,22vw,13rem);color:var(--ac);direction:ltr}
+.seals{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin-top:2rem}
+.seals button{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--c)}
+.seals [aria-pressed=true]{outline:3px solid var(--ac);outline-offset:4px}
+.fan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1.5rem}
+.w{min-height:220px;padding:1.5rem;border-radius:26px;box-shadow:0 24px 40px -24px #000a;transform:translateY(calc((1 - var(--p,1))*var(--y))) rotate(calc((1 - var(--p,1))*var(--r)));background:#fffaf0;color:#24170c}
+.w h3{font-size:1.5rem}
+.w:nth-child(2){background:#ffe66d}
+.w:nth-child(3){background:#17131f;color:#eee}
+.w:nth-child(4){background:var(--ac);color:var(--bg)}
+.rows div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.5rem 2rem;align-items:baseline;padding:2rem 0;border-top:1px solid;transition:padding .4s,color .3s}
+.rows div:hover{padding-inline-start:1.5rem;color:var(--ac)}
+.rows h3{font-size:clamp(1.8rem,5vw,3rem);font-weight:400;line-height:1.1}
+.end{text-align:center}
+footer{padding:2rem 6vw calc(2rem + env(safe-area-inset-bottom));display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.w{transform:none}}
+
+.stick{position:sticky}
+.skip{position:absolute;top:calc(1rem + env(safe-area-inset-top));inset-inline-end:5vw;padding:.55rem 1.1rem;border:2px solid var(--ink);border-radius:99px;text-decoration:none;font-size:1rem;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(6px);transition:transform .25s}
+.skip:hover{transform:translateY(-3px)}
+.pv{width:min(340px,80vw);margin-top:1.6rem;padding:1.1rem 1.3rem;border:2px solid var(--ink);border-radius:22px;text-align:start;display:grid;gap:.7rem;background:color-mix(in srgb,var(--bg) 92%,var(--ink) 8%);box-shadow:0 30px 50px -28px #0008}
+.pv b{font-size:1.9rem;color:var(--ac)}
+.pv span{display:block;height:.7rem;border-radius:99px;background:var(--ink);opacity:.55}
+.pv span:nth-of-type(2){width:82%;opacity:.4}
+.pv span:nth-of-type(3){width:58%;background:var(--ac);opacity:.9}
+.meter{display:flex;align-items:center;gap:1rem;margin-top:1.6rem;font-size:1.05rem;letter-spacing:.18em;direction:ltr}
+.bar{width:min(240px,50vw);height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 20%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px}
+.cue{position:absolute;bottom:calc(1.4rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:1.05rem;letter-spacing:.2em;text-transform:uppercase;opacity:1;transition:opacity .4s;animation:nudge 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes nudge{50%{transform:translate(-50%,8px)}}
+@media(prefers-reduced-motion:reduce){.cue{animation:none}}
+</style>
+</head>
+<body>
+<nav><span class="g">NOTE88</span><div dir="ltr"><button data-l="ar">ع</button><button data-l="fr">FR</button><button data-l="en" aria-pressed="true">EN</button></div></nav>
+<main>
+<section class="hero">
+<div>
+<h1 aria-label="NOTE88"></h1>
+<p data-i>Notes and tasks, one calm app. Everything stays on your device.</p>
+<div class="cta"><a data-i href="https://github.com/MC-MC88/NOTE88/releases/latest">Download for Android</a><a data-i href="app/">Open the web app</a></div>
+</div>
+<div class="phone">
+<div class="g">NOTE88</div>
+<label><input type="checkbox" checked><span data-i>Pack the bags</span></label>
+<label><input type="checkbox"><span data-i>Book the train</span></label>
+<label><input type="checkbox"><span data-i>Call the plumber</span></label>
+<progress max="3" value="1"></progress>
+</div>
+</section>
+<div class="band" aria-hidden="true"><div id="run"></div></div>
+<section class="themes">
+<div class="stick">
+<a class="skip" href="#widgets" data-u="skip">Skip to widgets</a>
+<p data-i>Eight themes restyle the whole app. Scroll or tap a color.</p>
+<div class="g" id="name">Parchment</div>
+<div class="pv" aria-hidden="true"><b class="g">NOTE88</b><span></span><span></span><span></span></div>
+<div class="seals"></div>
+<div class="meter"><div class="bar"><i id="bar"></i></div><span id="count">1 / 8</span></div>
+<div class="cue" aria-hidden="true">↓ <span data-u="cue">Scroll</span></div>
+</div>
+</section>
+<section id="widgets">
+<h2 data-i>Four widgets</h2>
+<div class="fan">
+<article class="w" style="--y:90px;--r:-12deg"><h3 data-i>Task list</h3><p data-i>A clean list on your home screen. Tick tasks without opening the app.</p></article>
+<article class="w" style="--y:180px;--r:9deg"><h3 data-i>Sticky note</h3><p data-i>Your tasks on yellow paper.</p></article>
+<article class="w" style="--y:120px;--r:-7deg"><h3 data-i>Dark card</h3><p data-i>Your tasks, easy on the eyes at night.</p></article>
+<article class="w" style="--y:220px;--r:13deg"><h3 data-i>Pinned note</h3><p data-i>The note you need, always in sight.</p></article>
+</div>
+</section>
+<section class="rows">
+<h2 data-i>What is inside</h2>
+<div><h3 data-i>Ten typefaces</h3><p data-i>From blackletter to Arabic, with adjustable size, search, pinning and text import.</p></div>
+<div><h3 data-i>Tasks that move</h3><p data-i>Filters, progress, sticky view, and any lines of a note turned into tasks.</p></div>
+<div><h3 data-i>Real PDF export</h3><p data-i>Save or share notes and lists, with correct Arabic shaping.</p></div>
+<div><h3 data-i>Three languages</h3><p data-i>Arabic, French and English, following your device, right to left included.</p></div>
+<div><h3 data-i>Private by design</h3><p data-i>No account, no ads, no tracking. It works offline.</p></div>
+</section>
+<section class="end">
+<h2 data-i>Start writing</h2>
+<p data-i>Android 8.0 or later. On iPhone, iPad and computers, install the web app from your browser.</p>
+<div class="cta"><a data-i href="https://github.com/MC-MC88/NOTE88/releases/latest">Download for Android</a><a data-i href="app/">Open the web app</a></div>
+</section>
+</main>
+<footer><span>© 2026 MC88</span><a href="https://github.com/MC-MC88/NOTE88">GitHub</a><a data-i href="https://github.com/MC-MC88/NOTE88/blob/main/docs/USER_GUIDE.md">User guide</a><a data-i href="https://github.com/MC-MC88/NOTE88/blob/main/docs/PRIVACY.md">Privacy</a></footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const T={en:all("[data-i]").map(e=>e.textContent),
+fr:"Notes et tâches, une application sereine. Tout reste sur votre appareil.|Télécharger pour Android|Ouvrir l’app web|Préparer les valises|Réserver le train|Appeler le plombier|Huit thèmes transforment toute l’application. Faites défiler ou touchez une couleur.|Quatre widgets|Liste de tâches|Une liste claire sur l’écran d’accueil. Cochez sans ouvrir l’app.|Note adhésive|Vos tâches sur papier jaune.|Carte sombre|Vos tâches, douces pour les yeux la nuit.|Note épinglée|La note utile, toujours sous les yeux.|Au programme|Dix polices|Du gothique à l’arabe, taille réglable, recherche, épingles et import de texte.|Des tâches vivantes|Filtres, progression, vue adhésive et lignes d’une note changées en tâches.|Vrai export PDF|Enregistrez ou partagez notes et listes, avec un arabe correct.|Trois langues|Arabe, français et anglais selon l’appareil, de droite à gauche compris.|Privé par nature|Sans compte, sans publicité, sans pistage. Fonctionne hors ligne.|Commencez à écrire|Android 8.0 ou plus. Sur iPhone, iPad et ordinateur, installez l’app web depuis le navigateur.|Télécharger pour Android|Ouvrir l’app web|Guide|Confidentialité".split("|"),
+ar:"ملاحظات ومهام في تطبيق هادئ واحد. كل شيء يبقى على جهازك.|تنزيل لأندرويد|فتح تطبيق الويب|تجهيز الحقائب|حجز القطار|الاتصال بالسبّاك|ثماني سمات تغيّر مظهر التطبيق كله. مرّر أو المس لوناً.|أربع أدوات للشاشة|قائمة المهام|قائمة واضحة على شاشتك الرئيسية. أنجز المهام دون فتح التطبيق.|ورقة لاصقة|مهامك على ورق أصفر.|بطاقة داكنة|مهامك مريحة للعين ليلاً.|ملاحظة مثبتة|ملاحظتك المهمة أمامك دائماً.|ماذا في الداخل|عشرة خطوط|من القوطي إلى العربي، مع ضبط الحجم والبحث والتثبيت واستيراد النص.|مهام مرنة|تصفية وتقدّم وعرض لاصق وتحويل أسطر الملاحظة إلى مهام.|تصدير PDF حقيقي|احفظ أو شارك الملاحظات والقوائم بعربية سليمة.|ثلاث لغات|العربية والفرنسية والإنجليزية حسب جهازك، مع الكتابة من اليمين.|خصوصية تامة|بلا حساب ولا إعلانات ولا تتبّع. يعمل دون إنترنت.|ابدأ الكتابة|أندرويد 8.0 أو أحدث. على آيفون وآيباد والحاسوب ثبّت تطبيق الويب من المتصفح.|تنزيل لأندرويد|فتح تطبيق الويب|دليل الاستخدام|الخصوصية".split("|")}
+const U={en:{skip:"Skip to widgets",cue:"Scroll"},fr:{skip:"Passer aux widgets",cue:"Défiler"},ar:{skip:"تخطَّ إلى الأدوات",cue:"مرّر"}}
+const lang=l=>{if(!T[l])l="en";all("[data-u]").forEach(e=>e.textContent=U[l][e.dataset.u]);document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";all("[data-i]").forEach((e,i)=>e.textContent=T[l][i]);all("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l))}
+all("[data-l]").forEach(b=>b.onclick=()=>lang(b.dataset.l))
+lang(navigator.language.slice(0,2))
+$("h1").innerHTML=[..."NOTE88"].map((c,i)=>`<span style="--i:${i}" aria-hidden="true">${c}</span>`).join("")
+$("#run").textContent="Parchment ✦ Widgets ✦ PDF ✦ العربية ✦ Français ✦ Offline ✦ ".repeat(8)
+all(".phone input").forEach(c=>c.onchange=()=>$("progress").value=all(".phone input:checked").length)
+const themes=[["Parchment","#e9d8b4","#2b1b0e","#8e1f16"],["Vintage","#d8c3a0","#3b2a1a","#7a4a12"],["Scroll","#f3e5bd","#3a2208","#9a3b0a"],["Midnight","#11162e","#e8e6f5","#9b9cf8"],["Amoled","#000000","#f2f2f2","#e0b060"],["Forest","#10231a","#e3efe2","#7fcf8d"],["Ocean","#08283a","#dff3fa","#4fc3e8"],["Rose","#f6dce0","#43151f","#b0234a"]]
+let now=-1
+const paint=i=>{if(i==now)return;now=i;const[n,b,k,a]=themes[i];for(const[p,v]of[["--bg",b],["--ink",k],["--ac",a]])document.body.style.setProperty(p,v);$("#name").textContent=n;all(".seals button").forEach((s,j)=>s.setAttribute("aria-pressed",i==j))}
+const box=$(".themes"),span=()=>box.offsetHeight-innerHeight
+themes.forEach((t,i)=>{const b=document.createElement("button");b.ariaLabel=t[0];b.style.setProperty("--c",t[1]);b.onclick=()=>scrollTo(0,box.offsetTop+span()*(i+.5)/8);$(".seals").append(b)})
+const scroll=()=>{const q=-box.getBoundingClientRect().top/span();const k=Math.max(0,Math.min(7,Math.floor(q*8)));paint(k);$("#count").textContent=(k+1)+" / 8";$("#bar").style.width=Math.max(0,Math.min(1,q))*100+"%";$(".cue").style.opacity=q<.9?1:0;const f=$(".fan").getBoundingClientRect().top;$("#widgets").style.setProperty("--p",Math.max(0,Math.min(1,(innerHeight-f)/(innerHeight*.7))))}
+addEventListener("scroll",scroll,{passive:true});scroll()
+addEventListener("pointermove",e=>{const s=$(".phone").style;s.setProperty("--ry",(e.clientX/innerWidth-.5)*28+"deg");s.setProperty("--rx",(.5-e.clientY/innerHeight)*16+"deg")})
+</script>
+</body>
+</html>
