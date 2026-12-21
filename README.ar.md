@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/MC-MC88/NOTE88/releases/latest"><img alt="Download for Android" src="https://img.shields.io/badge/Download_for_Android-8e1f16?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="https://mc-mc88.github.io/NOTE88/app/"><img alt="Open the web app" src="https://img.shields.io/badge/Open_the_web_app-2b1b0e?style=for-the-badge&logo=pwa&logoColor=white"></a>
-  <a href="https://www.youtube.com/watch?v=VIDEO_ID"><img alt="Watch the ad" src="https://img.shields.io/badge/Watch_the_ad-b31217?style=for-the-badge&logo=youtube&logoColor=white"></a>
+  <a href="https://youtube.com/shorts/m6c7Q2PsZak"><img alt="Watch the ad" src="https://img.shields.io/badge/Watch_the_ad-b31217?style=for-the-badge&logo=youtube&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -56,7 +56,7 @@
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-All_rights_reserved-8e1f16?style=flat-square&labelColor=2b1b0e"></a>
 </p>
 <p align="center">
-  <a href="https://mc-mc88.github.io/NOTE88/">الموقع</a> · <a href="https://www.youtube.com/watch?v=VIDEO_ID">شاهد الإعلان</a> · <a href="README.md">English</a> · <a href="README.fr.md">Français</a>
+  <a href="https://mc-mc88.github.io/NOTE88/">الموقع</a> · <a href="https://youtube.com/shorts/m6c7Q2PsZak">شاهد الإعلان</a> · <a href="README.md">English</a> · <a href="README.fr.md">Français</a>
 </p>
 <p align="center"><img src="assets/divider-anim.svg" alt="" width="100%"></p>
 
@@ -65,7 +65,7 @@
 ## شاهد الإعلان
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=VIDEO_ID"><img src="assets/video-poster.svg" alt="شاهد الإعلان" width="100%"></a>
+  <a href="https://youtube.com/shorts/m6c7Q2PsZak"><img src="assets/video-poster.svg" alt="شاهد الإعلان" width="100%"></a>
 </p>
 
 <p align="center"><sub>جولة في NOTE88 مدتها 27 ثانية.</sub></p>
