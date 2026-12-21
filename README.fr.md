@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/MC-MC88/NOTE88/releases/latest"><img alt="Download for Android" src="https://img.shields.io/badge/Download_for_Android-8e1f16?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="https://mc-mc88.github.io/NOTE88/app/"><img alt="Open the web app" src="https://img.shields.io/badge/Open_the_web_app-2b1b0e?style=for-the-badge&logo=pwa&logoColor=white"></a>
-  <a href="https://www.youtube.com/watch?v=VIDEO_ID"><img alt="Watch the ad" src="https://img.shields.io/badge/Watch_the_ad-b31217?style=for-the-badge&logo=youtube&logoColor=white"></a>
+  <a href="https://youtube.com/shorts/m6c7Q2PsZak"><img alt="Watch the ad" src="https://img.shields.io/badge/Watch_the_ad-b31217?style=for-the-badge&logo=youtube&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -54,7 +54,7 @@
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-All_rights_reserved-8e1f16?style=flat-square&labelColor=2b1b0e"></a>
 </p>
 <p align="center">
-  <a href="https://mc-mc88.github.io/NOTE88/">Site web</a> · <a href="https://www.youtube.com/watch?v=VIDEO_ID">Voir la publicité</a> · <a href="README.md">English</a> · <a href="README.ar.md">العربية</a>
+  <a href="https://mc-mc88.github.io/NOTE88/">Site web</a> · <a href="https://youtube.com/shorts/m6c7Q2PsZak">Voir la publicité</a> · <a href="README.md">English</a> · <a href="README.ar.md">العربية</a>
 </p>
 <p align="center"><img src="assets/divider-anim.svg" alt="" width="100%"></p>
 
@@ -63,7 +63,7 @@ NOTE88 réunit vos notes et votre liste de tâches au même endroit, sur Android
 ## Voir la publicité
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=VIDEO_ID"><img src="assets/video-poster.svg" alt="Voir la publicité" width="100%"></a>
+  <a href="https://youtube.com/shorts/m6c7Q2PsZak"><img src="assets/video-poster.svg" alt="Voir la publicité" width="100%"></a>
 </p>
 
 <p align="center"><sub>Une visite de NOTE88 en 27 secondes.</sub></p>
