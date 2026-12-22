@@ -120,7 +120,7 @@
 | آيفون وآيباد وماك وويندوز ولينكس | افتح [تطبيق الويب](https://mc-mc88.github.io/NOTE88/app/) وثبّته من المتصفح |
 
 ## التوثيق
-
+**التحديثات:** أضف `https://github.com/MC-MC88/NOTE88` إلى [Obtainium](https://github.com/ImranR98/Obtainium) ليصلك تنبيه عند صدور إصدار جديد.
 [دليل الاستخدام](docs/USER_GUIDE.md) و[المزايا](docs/FEATURES.md) و[الودجات](docs/WIDGETS.md) و[البناء](docs/BUILDING.md) و[النشر](docs/RELEASING.md) في مجلد `docs`.
 
 <p align="center"><img src="assets/divider-anim.svg" alt="" width="100%"></p>
