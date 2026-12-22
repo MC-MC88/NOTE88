@@ -118,7 +118,7 @@ Turn on the optional keyboard from the menu for Arabic, English with French acce
 | iPhone, iPad, Mac, Windows, Linux | Open the [web app](https://mc-mc88.github.io/NOTE88/app/) and install it from your browser |
 
 ## Documentation
-
+**Get updates:** add `https://github.com/MC-MC88/NOTE88` to [Obtainium](https://github.com/ImranR98/Obtainium) and it will tell you when a new version is out.
 | Guide | Topic |
 | :-- | :-- |
 | [User guide](docs/USER_GUIDE.md) | Everyday use |
