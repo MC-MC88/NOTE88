@@ -118,7 +118,7 @@ Activez le clavier optionnel depuis le menu : arabe, anglais avec accents franç
 | iPhone, iPad, Mac, Windows, Linux | Ouvrez l'[application web](https://mc-mc88.github.io/NOTE88/app/) et installez-la depuis le navigateur |
 
 ## Documentation
-
+**Mises à jour :** ajoutez `https://github.com/MC-MC88/NOTE88` dans [Obtainium](https://github.com/ImranR98/Obtainium) pour être averti dès qu’une nouvelle version sort.
 Le [guide d'utilisation](docs/USER_GUIDE.md), les [fonctions](docs/FEATURES.md), les [widgets](docs/WIDGETS.md), la [compilation](docs/BUILDING.md) et la [publication](docs/RELEASING.md) sont dans le dossier `docs`.
 
 <p align="center"><img src="assets/divider-anim.svg" alt="" width="100%"></p>
