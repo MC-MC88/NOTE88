@@ -38,3 +38,11 @@ See [WIDGETS.md](WIDGETS.md).
 ## Importing text
 
 Menu, Data, Import a text file. The first short line followed by a blank line becomes the title, otherwise the file name is used.
+
+## Templates
+
+Open the menu, then Templates, and tap one. It becomes a new note you can edit.
+
+## Sign or watermark a PDF
+
+Tap Export PDF. Type a watermark or leave it empty. To sign, draw in the white box, tap the preview where the signature should go, then tap Export. The signature appears on the last page.

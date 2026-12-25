@@ -3,7 +3,7 @@
 ## Notes
 
 - Ten typefaces: UnifrakturMaguntia, UnifrakturCook, Pirata One, Grenze Gotisch, MedievalSharp, Cinzel Decorative, IM Fell English, Amiri, Cairo and a plain serif
-- Eight themes: parchment, vintage, scroll, midnight, amoled, forest, ocean, rose
+- Ten themes: parchment, vintage, scroll, midnight, amoled, forest, ocean, rose
 - Text size from 18 to 60 px
 - Search, pin to widget, word count
 - Import text files, share as text
@@ -31,3 +31,9 @@
 ## Built-in keyboard
 
 An optional keyboard with three layouts: Arabic, English with French accents, and numbers with Arabic-Indic digits. It includes Enter, Shift, a layout key and a key to hide it. Turn it on from the menu.
+
+## New in 1.0.1
+
+- Templates: report, meeting minutes, formal letter, invoice, study plan.
+- Optional PDF signature and watermark.
+- Settings grouped into cards, and a preloader.

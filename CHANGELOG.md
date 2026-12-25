@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1
+
+- New preloader
+- Settings grouped into cards
+- Showcase pop-up and What’s new section
+- Five ready templates
+- Optional PDF signature with placement preview, and watermark
+- Lavender and Copper themes, Mint and Sunset to-do styles
+
 ## Unreleased
 
 - The three Tasks widgets scroll, so every task is reachable instead of the first six
@@ -18,7 +27,7 @@
 
 First release of NOTE88.
 
-- Eight themes that restyle the whole app
+- Ten themes that restyle the whole app
 - Four home screen widgets: Tasks as list, sticky note and card, and a Note widget
 - Notes with ten typefaces, size control, search, pinning and text import
 - Tasks with list, sticky note and widget views, filters, progress and inline editing

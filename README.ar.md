@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/typing.svg" alt="Write it down. Turn lines into tasks. Eight themes, four widgets. Arabic, French, English. No account, no ads, no tracking." width="100%">
+  <img src="assets/typing.svg" alt="Write it down. Turn lines into tasks. Ten themes, four widgets. Arabic, French, English. No account, no ads, no tracking." width="100%">
 </p>
 
 <p align="center">
@@ -62,6 +62,10 @@
 
 يجمع NOTE88 ملاحظاتك وقائمة مهامك في مكان واحد، على أندرويد وفي المتصفح. كل شيء يبقى على جهازك: بلا حساب، بلا إعلانات، بلا تتبع.
 
+
+## الجديد في 1.0.1
+
+- خمسة قوالب، وتوقيع وعلامة مائية على PDF، وسمتان، ونمطان للمهام، وإعدادات مرتبة، وشاشة افتتاح جديدة.
 ## شاهد الإعلان
 
 <p align="center">
@@ -78,7 +82,7 @@
 
 <p align="center"><img src="assets/features-v3.svg" alt="ملاحظات ومهام وودجات وسمات ولغات وخصوصية" width="100%"></p>
 
-## ثماني سمات
+## عشر سمات
 
 لمسة واحدة تغيّر مظهر التطبيق كله. ويمكن لملاحظاتك استخدام أي خط من عشرة خطوط، منها الخط القوطي.
 

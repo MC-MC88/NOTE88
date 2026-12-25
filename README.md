@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/typing.svg" alt="Write it down. Turn lines into tasks. Eight themes, four widgets. Arabic, French, English. No account, no ads, no tracking." width="100%">
+  <img src="assets/typing.svg" alt="Write it down. Turn lines into tasks. Ten themes, four widgets. Arabic, French, English. No account, no ads, no tracking." width="100%">
 </p>
 
 <p align="center">
@@ -60,6 +60,10 @@
 
 NOTE88 keeps your notes and your to-do list in one place, on Android and in the browser. Everything stays on your device: no account, no ads, no tracking.
 
+
+## New in 1.0.1
+
+- Five templates, PDF signature and watermark, two themes, two to-do styles, grouped settings and a new preloader.
 ## Watch the ad
 
 <p align="center">
@@ -76,7 +80,7 @@ NOTE88 keeps your notes and your to-do list in one place, on Android and in the 
 
 <p align="center"><img src="assets/features-v3.svg" alt="Notes, tasks, widgets, themes, languages and privacy" width="100%"></p>
 
-## Eight themes
+## Ten themes
 
 One tap restyles the whole app. Your notes can use any of ten typefaces, blackletter included.
 

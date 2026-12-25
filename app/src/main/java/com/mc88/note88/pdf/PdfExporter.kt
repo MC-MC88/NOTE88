@@ -1,6 +1,9 @@
 package com.mc88.note88.pdf
 
 import android.content.Context
+import android.graphics.BitmapFactory
+import android.graphics.RectF
+import android.util.Base64
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -128,6 +131,27 @@ object PdfExporter {
         }
     }
 
+    private fun stamp(canvas: Canvas, payload: JSONObject, last: Boolean) {
+        val mark = payload.optString("watermark")
+        if (mark.isNotEmpty()) {
+            val paint = textPaint(Color.argb(40, 128, 128, 128), 60f, Typeface.DEFAULT_BOLD)
+            paint.textAlign = Paint.Align.CENTER
+            val wide = paint.measureText(mark)
+            if (wide > 600f) paint.textSize = 60f * 600f / wide
+            canvas.save()
+            canvas.rotate(-45f, PAGE_W / 2f, PAGE_H / 2f)
+            canvas.drawText(mark, PAGE_W / 2f, PAGE_H / 2f, paint)
+            canvas.restore()
+        }
+        val sign = payload.optString("sign")
+        if (!last || sign.isEmpty()) return
+        val data = Base64.decode(sign.substringAfter(','), Base64.DEFAULT)
+        val image = BitmapFactory.decodeByteArray(data, 0, data.size) ?: return
+        val x = payload.optDouble("sx").toFloat() * PAGE_W
+        val y = payload.optDouble("sy").toFloat() * PAGE_H
+        canvas.drawBitmap(image, null, RectF(x, y, x + 0.3f * PAGE_W, y + 0.1f * PAGE_W), null)
+    }
+
     private fun drawRule(canvas: Canvas, look: Look, y: Float) {
         val rule = Paint(Paint.ANTI_ALIAS_FLAG)
         rule.color = look.accent
@@ -203,6 +227,7 @@ object PdfExporter {
                 y += 14f
             }
             drawSlice(canvas, bodyLayout, range, y, width.toFloat())
+            stamp(canvas, payload, index == ranges.size - 1)
             document.finishPage(page)
         }
     }
@@ -304,6 +329,7 @@ object PdfExporter {
                 canvas.restore()
                 y += entry.layout.height + 14f
             }
+            stamp(canvas, payload, index == pages.size - 1)
             document.finishPage(page)
         }
     }

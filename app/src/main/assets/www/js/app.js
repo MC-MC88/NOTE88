@@ -30,18 +30,22 @@
     { id: 'amoled', swatch: 'linear-gradient(160deg,#1a1a1a,#000)', bar: '#000000', dark: true, pdf: { paper: '#FFFFFF', ink: '#111111', soft: '#666666', accent: '#B07A00' } },
     { id: 'forest', swatch: 'linear-gradient(160deg,#1c3a2a,#0a1610)', bar: '#0E1E15', dark: true, pdf: { paper: '#FFFFFF', ink: '#10261A', soft: '#4F6F5B', accent: '#2E8B57' } },
     { id: 'ocean', swatch: 'linear-gradient(160deg,#eaf7fc,#9fd0e4)', bar: '#DCEFF7', dark: false, pdf: { paper: '#EAF7FC', ink: '#12303D', soft: '#4B7385', accent: '#0B7A9E' } },
-    { id: 'rose', swatch: 'linear-gradient(160deg,#fdeff3,#eeb0c4)', bar: '#FAE3EA', dark: false, pdf: { paper: '#FDEFF3', ink: '#3D1F28', soft: '#8A5565', accent: '#C2416C' } }
+    { id: 'rose', swatch: 'linear-gradient(160deg,#fdeff3,#eeb0c4)', bar: '#FAE3EA', dark: false, pdf: { paper: '#FDEFF3', ink: '#3D1F28', soft: '#8A5565', accent: '#C2416C' } },
+    { id: 'lavender', swatch: 'linear-gradient(160deg,#EDE8F7,#6D4FC2)', bar: '#EDE8F7', dark: false, pdf: { paper: '#EDE8F7', ink: '#2E2545', soft: '#6B5F8A', accent: '#6D4FC2' } },
+    { id: 'copper', swatch: 'linear-gradient(160deg,#241712,#E08A55)', bar: '#241712', dark: true, pdf: { paper: '#FFFFFF', ink: '#241712', soft: '#7A6255', accent: '#E08A55' } }
   ];
   const THEME_IDS = THEMES.map(t => t.id);
   const THEME_MAP = {};
   THEMES.forEach(t => { THEME_MAP[t.id] = t; });
-  const VIEWS = ['list', 'sticky', 'widget'];
+  const VIEWS = ['list', 'sticky', 'widget', 'mint', 'sunset'];
   const TABS = ['notes', 'tasks'];
   const LANGS = ['auto', 'ar', 'fr', 'en'];
   const BARS = {
     list: ['#EAE6E0', false],
     sticky: ['#26241F', true],
-    widget: ['#0B0D12', true]
+    widget: ['#0B0D12', true],
+    mint: ['#1C2622', true],
+    sunset: ['#120B0D', true]
   };
   const KB_ROWS = [
     ['ض', 'ص', 'ث', 'ق', 'ف', 'غ', 'ع', 'ه', 'خ', 'ح', 'ج', 'د'],
@@ -302,9 +306,11 @@
 
   function applyView() {
     const v = state.prefs.view;
-    VIEWS.forEach(m => document.body.classList.toggle('mode-' + m, m === v));
+    const base = v === 'mint' ? 'sticky' : v === 'sunset' ? 'widget' : v;
+    ['mint', 'sunset'].forEach(m => document.body.classList.toggle('tint-' + m, m === v));
+    VIEWS.forEach(m => document.body.classList.toggle('mode-' + m, m === base));
     const app = $('#app');
-    VIEWS.forEach(m => app.classList.toggle('mode-' + m, m === v));
+    VIEWS.forEach(m => app.classList.toggle('mode-' + m, m === base));
     $$('#modeSwitch button').forEach(b => b.classList.toggle('active', b.dataset.mode === v));
     setBars();
   }
@@ -863,11 +869,14 @@
 
   function exportPdf(payload, mode) {
     persistNow();
-    if (Bridge && Bridge.exportPdf) {
-      Bridge.exportPdf(JSON.stringify(payload), mode);
-      return;
-    }
-    webPdf(payload);
+    pdfFontFamily(payload).then(family => {
+      const pages = pdfPages(payload, family);
+      window.N88X.ask(pages[pages.length - 1], extra => {
+        const full = Object.assign({}, payload, extra);
+        if (Bridge && Bridge.exportPdf) Bridge.exportPdf(JSON.stringify(full), mode);
+        else webPdf(full);
+      });
+    }).catch(() => toast(T('toast_pdf_error')));
   }
 
   function pdfFontFamily(p) {
@@ -1092,7 +1101,7 @@
 
   function webPdf(p) {
     pdfFontFamily(p).then(family => {
-      const images = pdfPages(p, family).map(canvas => ({
+      const images = window.N88X.stamp(pdfPages(p, family), p).map(canvas => ({
         w: canvas.width,
         h: canvas.height,
         bytes: pdfBytes(canvas.toDataURL('image/jpeg', 0.92))
@@ -1445,6 +1454,8 @@
   }
 
   function back() {
+    const dialog = $('.x');
+    if (dialog) { dialog.parentNode.remove(); return true; }
     if (!$('#sheet').hidden) { closeSheet(); return true; }
     if (!$('#modal').hidden) { closeModal(false); return true; }
     if (drawerOpen) { closeDrawer(); return true; }

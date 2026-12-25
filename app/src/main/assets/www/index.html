@@ -12,6 +12,8 @@
 </head>
 <body class="tab-notes mode-list">
 
+<div id="pre" aria-hidden="true"><b>NOTE88</b><i></i></div>
+
 <header class="topbar">
   <div class="brand">NOTE88</div>
   <button class="hamburger" id="hamburger" type="button" data-i18n-title="menu">
@@ -87,6 +89,8 @@
       <button type="button" data-mode="widget" data-i18n-title="view_widget">
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M3 10h18"/></svg>
       </button>
+      <button type="button" data-mode="mint" title="mint"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" style="fill:#4fbf8b"/></svg></button>
+      <button type="button" data-mode="sunset" title="sunset"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" style="fill:#e8643c"/></svg></button>
     </div>
 
     <header class="head">
@@ -142,8 +146,21 @@
   <h2 class="drawer-title">NOTE88</h2>
   <p class="drawer-sub" data-i18n="drawer_sub"></p>
 
-  <div class="d-section" data-i18n="sec_language"></div>
-  <div class="d-row"><select id="langSelect"></select></div>
+  <details class="card" open>
+    <summary data-i18n="sec_notes"></summary>
+  <div class="btn-row">
+    <button class="btn primary" id="newNote" type="button">＋ <span data-i18n="btn_new"></span></button>
+    <button class="btn danger" id="delNote" type="button" data-i18n="btn_delete"></button>
+  </div>
+  <input id="noteSearch" class="search" type="search" dir="auto" data-i18n-ph="search_ph" autocomplete="off">
+  <div class="notes-list" id="notesList"></div>
+
+  </details>
+  <details class="card" id="tplBox"><summary></summary><div class="widget-grid"></div></details>
+  <details class="card">
+    <summary data-i18n="set_look"></summary>
+  <div class="d-section" data-i18n="sec_theme"></div>
+  <div class="themes" id="themes"></div>
 
   <div class="d-section" data-i18n="sec_typeface"></div>
   <div class="d-row"><select id="fontSelect"></select></div>
@@ -154,8 +171,11 @@
     <span class="size-val" id="sizeVal">28px</span>
   </div>
 
-  <div class="d-section" data-i18n="sec_theme"></div>
-  <div class="themes" id="themes"></div>
+  </details>
+  <details class="card">
+    <summary data-i18n="set_general"></summary>
+  <div class="d-section" data-i18n="sec_language"></div>
+  <div class="d-row"><select id="langSelect"></select></div>
 
   <div class="d-section" data-i18n="sec_keyboard"></div>
   <button class="switch-row" id="vkbdToggle" type="button" aria-pressed="false">
@@ -166,19 +186,9 @@
     </span>
   </button>
 
-  <div class="divider"></div>
-
-  <div class="d-section" data-i18n="sec_notes"></div>
-  <div class="btn-row">
-    <button class="btn primary" id="newNote" type="button">＋ <span data-i18n="btn_new"></span></button>
-    <button class="btn danger" id="delNote" type="button" data-i18n="btn_delete"></button>
-  </div>
-  <input id="noteSearch" class="search" type="search" dir="auto" data-i18n-ph="search_ph" autocomplete="off">
-  <div class="notes-list" id="notesList"></div>
-
-  <div class="divider"></div>
-
-  <div class="d-section" data-i18n="sec_pdf"></div>
+  </details>
+  <details class="card">
+    <summary data-i18n="set_files"></summary>
   <button class="switch-row" id="pdfPlainToggle" type="button" aria-pressed="false">
     <span class="switch-icon" id="pdfPlainIcon">▢</span>
     <span class="switch-text">
@@ -187,6 +197,15 @@
     </span>
   </button>
 
+  <div class="btn-row">
+    <button class="btn" id="importBtn" type="button" data-i18n="import_txt"></button>
+    <button class="btn" id="exportTasksBtn" type="button" data-i18n="export_tasks_pdf"></button>
+  </div>
+  <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+
+  </details>
+  <details class="card">
+    <summary data-i18n="set_app"></summary>
   <div id="widgetsSection">
     <div class="d-section" data-i18n="sec_widgets"></div>
     <div class="widget-grid">
@@ -218,13 +237,7 @@
     </div>
   </div>
 
-  <div class="d-section" data-i18n="sec_data"></div>
-  <div class="btn-row">
-    <button class="btn" id="importBtn" type="button" data-i18n="import_txt"></button>
-    <button class="btn" id="exportTasksBtn" type="button" data-i18n="export_tasks_pdf"></button>
-  </div>
-  <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
-
+  </details>
   <div class="credit">
     <a href="mailto:mc88.dev@gmail.com">mc88.dev@gmail.com</a>
     <span class="mc" data-i18n="about_line"></span>
@@ -261,6 +274,7 @@
 
 
 <script src="js/i18n.js"></script>
+<script src="js/extras.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

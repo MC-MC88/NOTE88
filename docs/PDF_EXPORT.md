@@ -16,3 +16,7 @@ Every page carries the NOTE88 name and the copyright line.
 ## Web app
 
 In the browser, the PDF is built on the page itself and downloaded as a file, with the paper colour of your theme. It works on Android, iPhone and desktop browsers without a print dialog. Text is drawn as an image, so it cannot be selected. The Android app keeps its native PDF with selectable text.
+
+## Signature and watermark
+
+Both are optional and are not saved. The web app draws them in `js/extras.js`, Android in `PdfExporter.stamp`. The preview uses web rendering, so Android line breaks can differ slightly.

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/typing.svg" alt="Write it down. Turn lines into tasks. Eight themes, four widgets. Arabic, French, English. No account, no ads, no tracking." width="100%">
+  <img src="assets/typing.svg" alt="Write it down. Turn lines into tasks. Ten themes, four widgets. Arabic, French, English. No account, no ads, no tracking." width="100%">
 </p>
 
 <p align="center">
@@ -60,6 +60,10 @@
 
 NOTE88 réunit vos notes et votre liste de tâches au même endroit, sur Android et dans le navigateur. Tout reste sur votre appareil : pas de compte, pas de publicité, pas de pistage.
 
+
+## Nouveautés 1.0.1
+
+- Cinq modèles, signature et filigrane PDF, deux thèmes, deux styles de tâches, réglages regroupés et nouvel écran d’ouverture.
 ## Voir la publicité
 
 <p align="center">
@@ -76,7 +80,7 @@ NOTE88 réunit vos notes et votre liste de tâches au même endroit, sur Android
 
 <p align="center"><img src="assets/features-v3.svg" alt="Notes, tâches, widgets, thèmes, langues et confidentialité" width="100%"></p>
 
-## Huit thèmes
+## Dix thèmes
 
 Un geste suffit pour changer tout l'aspect de l'application. Vos notes peuvent utiliser dix polices, gothique comprise.
 

@@ -27,3 +27,7 @@ Each theme is a block of CSS variables in `app/src/main/assets/www/css/app.css`,
 2. Add an entry to `THEMES` in `app.js`.
 3. Add `theme_name` to every language in `js/i18n.js`.
 4. If it is a dark theme, add its id to `DARK_THEMES` in `NoteWidget.kt`.
+
+## Added in 1.0.1
+
+Lavender and Copper are app themes. Mint and Sunset are to-do list styles.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NOTE88 — notes and tasks, one calm app</title>
-<meta name="description" content="Offline notes and to-do app for Android and the web. Eight themes, widgets, PDF export, Arabic, French and English.">
+<meta name="description" content="Offline notes and to-do app for Android and the web. Ten themes, widgets, PDF export, Arabic, French and English.">
 <meta property="og:image" content="assets/og.png">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -44,7 +44,7 @@ progress{width:100%;accent-color:var(--ac);margin-top:auto}
 .band{background:var(--ink);color:var(--bg);padding:1rem 0;overflow:hidden;white-space:nowrap;transform:rotate(-2deg) scale(1.03);direction:ltr}
 .band div{display:inline-block;animation:run 24s linear infinite;font-size:1.8rem}
 @keyframes run{to{transform:translateX(-50%)}}
-.themes{height:300vh;padding-block:0}
+.themes{height:360vh;padding-block:0}
 .stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 #name{font-size:clamp(4rem,22vw,13rem);color:var(--ac);direction:ltr}
 .seals{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin-top:2rem}
@@ -77,6 +77,11 @@ footer{padding:2rem 6vw calc(2rem + env(safe-area-inset-bottom));display:flex;ga
 .cue{position:absolute;bottom:calc(1.4rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:1.05rem;letter-spacing:.2em;text-transform:uppercase;opacity:1;transition:opacity .4s;animation:nudge 1.6s ease-in-out infinite;pointer-events:none}
 @keyframes nudge{50%{transform:translate(-50%,8px)}}
 @media(prefers-reduced-motion:reduce){.cue{animation:none}}
+.pop{position:fixed;z-index:20;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:380px;margin-inline-start:auto;display:flex;align-items:center;padding-block:.4rem;padding-inline:1.2rem .4rem;border-radius:99px;background:var(--ink);color:var(--bg);box-shadow:0 20px 40px -18px #000a;animation:pop .5s 1.2s both}
+.pop a{flex:1;padding:.4rem 0;text-decoration:none}
+.pop button{width:40px;height:40px;color:var(--bg)}
+.pop[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(40px)}}
 </style>
 </head>
 <body>
@@ -97,14 +102,21 @@ footer{padding:2rem 6vw calc(2rem + env(safe-area-inset-bottom));display:flex;ga
 </div>
 </section>
 <div class="band" aria-hidden="true"><div id="run"></div></div>
+<section class="rows" id="new">
+<h2 data-u="h"></h2>
+<div><h3 data-u="a"></h3><p data-u="e"></p></div>
+<div><h3 data-u="b"></h3><p data-u="f"></p></div>
+<div><h3 data-u="c"></h3><p data-u="g"></p></div>
+<div><h3 data-u="d"></h3><p data-u="i"></p></div>
+</section>
 <section class="themes">
 <div class="stick">
 <a class="skip" href="#widgets" data-u="skip">Skip to widgets</a>
-<p data-i>Eight themes restyle the whole app. Scroll or tap a color.</p>
+<p data-i>Ten themes restyle the whole app. Scroll or tap a color.</p>
 <div class="g" id="name">Parchment</div>
 <div class="pv" aria-hidden="true"><b class="g">NOTE88</b><span></span><span></span><span></span></div>
 <div class="seals"></div>
-<div class="meter"><div class="bar"><i id="bar"></i></div><span id="count">1 / 8</span></div>
+<div class="meter"><div class="bar"><i id="bar"></i></div><span id="count">1 / 10</span></div>
 <div class="cue" aria-hidden="true">↓ <span data-u="cue">Scroll</span></div>
 </div>
 </section>
@@ -131,25 +143,27 @@ footer{padding:2rem 6vw calc(2rem + env(safe-area-inset-bottom));display:flex;ga
 <div class="cta"><a data-i href="https://github.com/MC-MC88/NOTE88/releases/latest">Download for Android</a><a data-i href="app/">Open the web app</a></div>
 </section>
 </main>
+<div class="pop"><a href="#new" data-u="pop"></a><button type="button" aria-label="Close">×</button></div>
 <footer><span>© 2026 MC88</span><a href="https://github.com/MC-MC88/NOTE88">GitHub</a><a data-i href="https://github.com/MC-MC88/NOTE88/blob/main/docs/USER_GUIDE.md">User guide</a><a data-i href="https://github.com/MC-MC88/NOTE88/blob/main/docs/PRIVACY.md">Privacy</a></footer>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const T={en:all("[data-i]").map(e=>e.textContent),
-fr:"Notes et tâches, une application sereine. Tout reste sur votre appareil.|Télécharger pour Android|Ouvrir l’app web|Préparer les valises|Réserver le train|Appeler le plombier|Huit thèmes transforment toute l’application. Faites défiler ou touchez une couleur.|Quatre widgets|Liste de tâches|Une liste claire sur l’écran d’accueil. Cochez sans ouvrir l’app.|Note adhésive|Vos tâches sur papier jaune.|Carte sombre|Vos tâches, douces pour les yeux la nuit.|Note épinglée|La note utile, toujours sous les yeux.|Au programme|Dix polices|Du gothique à l’arabe, taille réglable, recherche, épingles et import de texte.|Des tâches vivantes|Filtres, progression, vue adhésive et lignes d’une note changées en tâches.|Vrai export PDF|Enregistrez ou partagez notes et listes, avec un arabe correct.|Trois langues|Arabe, français et anglais selon l’appareil, de droite à gauche compris.|Privé par nature|Sans compte, sans publicité, sans pistage. Fonctionne hors ligne.|Commencez à écrire|Android 8.0 ou plus. Sur iPhone, iPad et ordinateur, installez l’app web depuis le navigateur.|Télécharger pour Android|Ouvrir l’app web|Guide|Confidentialité".split("|"),
-ar:"ملاحظات ومهام في تطبيق هادئ واحد. كل شيء يبقى على جهازك.|تنزيل لأندرويد|فتح تطبيق الويب|تجهيز الحقائب|حجز القطار|الاتصال بالسبّاك|ثماني سمات تغيّر مظهر التطبيق كله. مرّر أو المس لوناً.|أربع أدوات للشاشة|قائمة المهام|قائمة واضحة على شاشتك الرئيسية. أنجز المهام دون فتح التطبيق.|ورقة لاصقة|مهامك على ورق أصفر.|بطاقة داكنة|مهامك مريحة للعين ليلاً.|ملاحظة مثبتة|ملاحظتك المهمة أمامك دائماً.|ماذا في الداخل|عشرة خطوط|من القوطي إلى العربي، مع ضبط الحجم والبحث والتثبيت واستيراد النص.|مهام مرنة|تصفية وتقدّم وعرض لاصق وتحويل أسطر الملاحظة إلى مهام.|تصدير PDF حقيقي|احفظ أو شارك الملاحظات والقوائم بعربية سليمة.|ثلاث لغات|العربية والفرنسية والإنجليزية حسب جهازك، مع الكتابة من اليمين.|خصوصية تامة|بلا حساب ولا إعلانات ولا تتبّع. يعمل دون إنترنت.|ابدأ الكتابة|أندرويد 8.0 أو أحدث. على آيفون وآيباد والحاسوب ثبّت تطبيق الويب من المتصفح.|تنزيل لأندرويد|فتح تطبيق الويب|دليل الاستخدام|الخصوصية".split("|")}
-const U={en:{skip:"Skip to widgets",cue:"Scroll"},fr:{skip:"Passer aux widgets",cue:"Défiler"},ar:{skip:"تخطَّ إلى الأدوات",cue:"مرّر"}}
+fr:"Notes et tâches, une application sereine. Tout reste sur votre appareil.|Télécharger pour Android|Ouvrir l’app web|Préparer les valises|Réserver le train|Appeler le plombier|Dix thèmes transforment toute l’application. Faites défiler ou touchez une couleur.|Quatre widgets|Liste de tâches|Une liste claire sur l’écran d’accueil. Cochez sans ouvrir l’app.|Note adhésive|Vos tâches sur papier jaune.|Carte sombre|Vos tâches, douces pour les yeux la nuit.|Note épinglée|La note utile, toujours sous les yeux.|Au programme|Dix polices|Du gothique à l’arabe, taille réglable, recherche, épingles et import de texte.|Des tâches vivantes|Filtres, progression, vue adhésive et lignes d’une note changées en tâches.|Vrai export PDF|Enregistrez ou partagez notes et listes, avec un arabe correct.|Trois langues|Arabe, français et anglais selon l’appareil, de droite à gauche compris.|Privé par nature|Sans compte, sans publicité, sans pistage. Fonctionne hors ligne.|Commencez à écrire|Android 8.0 ou plus. Sur iPhone, iPad et ordinateur, installez l’app web depuis le navigateur.|Télécharger pour Android|Ouvrir l’app web|Guide|Confidentialité".split("|"),
+ar:"ملاحظات ومهام في تطبيق هادئ واحد. كل شيء يبقى على جهازك.|تنزيل لأندرويد|فتح تطبيق الويب|تجهيز الحقائب|حجز القطار|الاتصال بالسبّاك|عشر سمات تغيّر مظهر التطبيق كله. مرّر أو المس لوناً.|أربع أدوات للشاشة|قائمة المهام|قائمة واضحة على شاشتك الرئيسية. أنجز المهام دون فتح التطبيق.|ورقة لاصقة|مهامك على ورق أصفر.|بطاقة داكنة|مهامك مريحة للعين ليلاً.|ملاحظة مثبتة|ملاحظتك المهمة أمامك دائماً.|ماذا في الداخل|عشرة خطوط|من القوطي إلى العربي، مع ضبط الحجم والبحث والتثبيت واستيراد النص.|مهام مرنة|تصفية وتقدّم وعرض لاصق وتحويل أسطر الملاحظة إلى مهام.|تصدير PDF حقيقي|احفظ أو شارك الملاحظات والقوائم بعربية سليمة.|ثلاث لغات|العربية والفرنسية والإنجليزية حسب جهازك، مع الكتابة من اليمين.|خصوصية تامة|بلا حساب ولا إعلانات ولا تتبّع. يعمل دون إنترنت.|ابدأ الكتابة|أندرويد 8.0 أو أحدث. على آيفون وآيباد والحاسوب ثبّت تطبيق الويب من المتصفح.|تنزيل لأندرويد|فتح تطبيق الويب|دليل الاستخدام|الخصوصية".split("|")}
+const U={en:{h:"New in 1.0.1",a:"Ready templates",e:"Report, meeting minutes, letter, invoice and study plan.",b:"Sign and watermark",f:"Draw your signature, then tap the preview to place it on the PDF.",c:"New looks",g:"Lavender and Copper themes, Mint and Sunset task lists.",d:"Tidier settings",i:"Clear groups and a new opening screen.",pop:"New in 1.0.1: see what changed",skip:"Skip to widgets",cue:"Scroll"},fr:{h:"Nouveautés 1.0.1",a:"Modèles prêts",e:"Rapport, compte rendu, lettre, facture et plan d’étude.",b:"Signature et filigrane",f:"Dessinez votre signature puis touchez l’aperçu pour la placer.",c:"Nouveaux styles",g:"Thèmes Lavande et Cuivre, listes Menthe et Crépuscule.",d:"Réglages rangés",i:"Des groupes clairs et un nouvel écran d’ouverture.",pop:"Version 1.0.1 : voir les nouveautés",skip:"Passer aux widgets",cue:"Défiler"},ar:{h:"الجديد في 1.0.1",a:"قوالب جاهزة",e:"تقرير ومحضر اجتماع ورسالة وفاتورة وخطة دراسة.",b:"توقيع وعلامة مائية",f:"ارسم توقيعك ثم المس المعاينة لتحديد مكانه على ملف PDF.",c:"مظاهر جديدة",g:"سمتا خزامى ونحاسي، ونمطا نعناع وغروب للمهام.",d:"إعدادات مرتبة",i:"أقسام واضحة وشاشة افتتاح جديدة.",pop:"جديد 1.0.1: اكتشف الإضافات",skip:"تخطَّ إلى الأدوات",cue:"مرّر"}}
 const lang=l=>{if(!T[l])l="en";all("[data-u]").forEach(e=>e.textContent=U[l][e.dataset.u]);document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";all("[data-i]").forEach((e,i)=>e.textContent=T[l][i]);all("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l))}
 all("[data-l]").forEach(b=>b.onclick=()=>lang(b.dataset.l))
 lang(navigator.language.slice(0,2))
+$(".pop").onclick=e=>{if(e.target.closest("a,button"))e.currentTarget.hidden=true}
 $("h1").innerHTML=[..."NOTE88"].map((c,i)=>`<span style="--i:${i}" aria-hidden="true">${c}</span>`).join("")
 $("#run").textContent="Parchment ✦ Widgets ✦ PDF ✦ العربية ✦ Français ✦ Offline ✦ ".repeat(8)
 all(".phone input").forEach(c=>c.onchange=()=>$("progress").value=all(".phone input:checked").length)
-const themes=[["Parchment","#e9d8b4","#2b1b0e","#8e1f16"],["Vintage","#d8c3a0","#3b2a1a","#7a4a12"],["Scroll","#f3e5bd","#3a2208","#9a3b0a"],["Midnight","#11162e","#e8e6f5","#9b9cf8"],["Amoled","#000000","#f2f2f2","#e0b060"],["Forest","#10231a","#e3efe2","#7fcf8d"],["Ocean","#08283a","#dff3fa","#4fc3e8"],["Rose","#f6dce0","#43151f","#b0234a"]]
+const themes=[["Parchment","#e9d8b4","#2b1b0e","#8e1f16"],["Vintage","#d8c3a0","#3b2a1a","#7a4a12"],["Scroll","#f3e5bd","#3a2208","#9a3b0a"],["Midnight","#11162e","#e8e6f5","#9b9cf8"],["Amoled","#000000","#f2f2f2","#e0b060"],["Forest","#10231a","#e3efe2","#7fcf8d"],["Ocean","#08283a","#dff3fa","#4fc3e8"],["Rose","#f6dce0","#43151f","#b0234a"],["Lavender","#ede8f7","#2e2545","#6d4fc2"],["Copper","#241712","#f4e4d8","#e08a55"]]
 let now=-1
 const paint=i=>{if(i==now)return;now=i;const[n,b,k,a]=themes[i];for(const[p,v]of[["--bg",b],["--ink",k],["--ac",a]])document.body.style.setProperty(p,v);$("#name").textContent=n;all(".seals button").forEach((s,j)=>s.setAttribute("aria-pressed",i==j))}
 const box=$(".themes"),span=()=>box.offsetHeight-innerHeight
-themes.forEach((t,i)=>{const b=document.createElement("button");b.ariaLabel=t[0];b.style.setProperty("--c",t[1]);b.onclick=()=>scrollTo(0,box.offsetTop+span()*(i+.5)/8);$(".seals").append(b)})
-const scroll=()=>{const q=-box.getBoundingClientRect().top/span();const k=Math.max(0,Math.min(7,Math.floor(q*8)));paint(k);$("#count").textContent=(k+1)+" / 8";$("#bar").style.width=Math.max(0,Math.min(1,q))*100+"%";$(".cue").style.opacity=q<.9?1:0;const f=$(".fan").getBoundingClientRect().top;$("#widgets").style.setProperty("--p",Math.max(0,Math.min(1,(innerHeight-f)/(innerHeight*.7))))}
+themes.forEach((t,i)=>{const b=document.createElement("button");b.ariaLabel=t[0];b.style.setProperty("--c",t[1]);b.onclick=()=>scrollTo(0,box.offsetTop+span()*(i+.5)/10);$(".seals").append(b)})
+const scroll=()=>{const q=-box.getBoundingClientRect().top/span();const k=Math.max(0,Math.min(9,Math.floor(q*10)));paint(k);$("#count").textContent=(k+1)+" / 10";$("#bar").style.width=Math.max(0,Math.min(1,q))*100+"%";$(".cue").style.opacity=q<.9?1:0;const f=$(".fan").getBoundingClientRect().top;$("#widgets").style.setProperty("--p",Math.max(0,Math.min(1,(innerHeight-f)/(innerHeight*.7))))}
 addEventListener("scroll",scroll,{passive:true});scroll()
 addEventListener("pointermove",e=>{const s=$(".phone").style;s.setProperty("--ry",(e.clientX/innerWidth-.5)*28+"deg");s.setProperty("--rx",(.5-e.clientY/innerHeight)*16+"deg")})
 </script>
