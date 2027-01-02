@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_note"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_note"
+        android:shortcutShortLabel="@string/shortcut_new_note">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="com.mc88.note88"
+            android:targetClass="com.mc88.note88.MainActivity">
+            <extra android:name="route" android:value="new_note" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="add_task"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_task"
+        android:shortcutShortLabel="@string/shortcut_new_task">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="com.mc88.note88"
+            android:targetClass="com.mc88.note88.MainActivity">
+            <extra android:name="route" android:value="add_task" />
+        </intent>
+    </shortcut>
+</shortcuts>
